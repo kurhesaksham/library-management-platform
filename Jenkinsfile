@@ -3,6 +3,8 @@ pipeline {
 
     environment {
         PYTHONUNBUFFERED = '1'
+        DOCKER_IMAGE_NAME = 'library-management-platform'
+        IMAGE_TAG = "v1.${BUILD_NUMBER}"
     }
 
     stages {
@@ -42,6 +44,17 @@ pipeline {
                     . venv/bin/activate
                     mkdir -p reports
                     pytest -v --cov=app --junitxml=reports/test-results.xml tests/
+                '''
+            }
+        }
+
+        stage('Build Docker Artifact') {
+            steps {
+                echo "Packaging container image: ${DOCKER_IMAGE_NAME}:${IMAGE_TAG}..."
+                sh '''
+                    docker build -t ${DOCKER_IMAGE_NAME}:${IMAGE_TAG} .
+                    docker tag ${DOCKER_IMAGE_NAME}:${IMAGE_TAG} ${DOCKER_IMAGE_NAME}:latest
+                    docker tag ${DOCKER_IMAGE_NAME}:${IMAGE_TAG} ${DOCKER_IMAGE_NAME}:v1.0.0
                 '''
             }
         }

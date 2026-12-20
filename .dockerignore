@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+.git/
+.gitignore
+.pytest_cache/
+.coverage
+htmlcov/
+reports/
+*.xml
+*.log
+.DS_Store
+Jenkinsfile
+k8s/
